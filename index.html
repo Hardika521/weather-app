@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App | Hardika Verma</title>
+  <link rel="stylesheet" href='style.css'>
+</head>
+<body>
+  <div class="container">
+    <h1>🌤️ Weather App</h1>
+    <p>Enter a city name to see current weather data</p>
+
+    <form method="POST">
+      <input type="text" name="city" placeholder="Enter city name" required>
+      <button type="submit">Check Weather</button>
+    </form>
+
+    {% if weather %}
+      {% if weather.error %}
+        <p class="error">{{ weather.error }}</p>
+      {% else %}
+        <div class="result">
+          <h2>{{ weather.city }}</h2>
+          <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="icon">
+          <p><strong>Temperature:</strong> {{ weather.temperature }} °C</p>
+          <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+          <p><strong>Condition:</strong> {{ weather.description }}</p>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
